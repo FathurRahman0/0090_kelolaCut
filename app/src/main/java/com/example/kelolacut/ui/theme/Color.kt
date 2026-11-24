@@ -2,10 +2,20 @@ package com.example.kelolacut.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+// Primary Colors
+val ForestGreen = Color(0xFF173D32)
+val WalnutBrown = Color(0xFF795438)
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+// Accent Colors
+val WoodBeige = Color(0xFFC49A6C)
+
+// Background Colors
+val WarmCream = Color(0xFFF4F0E7)
+val White = Color(0xFFFFFFFF)
+
+// Supporting Colors
+val DarkGreen = Color(0xFF102C24)
+val LightBeige = Color(0xFFE8DDCB)
+val TextPrimary = Color(0xFF292929)
+val TextSecondary = Color(0xFF777777)
+val ErrorRed = Color(0xFFBA1A1A)
