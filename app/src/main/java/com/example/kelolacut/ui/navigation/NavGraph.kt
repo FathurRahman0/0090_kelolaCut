@@ -1,9 +1,11 @@
 package com.example.kelolacut.ui.navigation
 
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.example.kelolacut.ui.screens.auth.login.LoginScreen
 
 @Composable
 fun KelolaCutNavGraph(
@@ -16,15 +18,27 @@ fun KelolaCutNavGraph(
     ) {
 
         composable(Screen.Login.route) {
-            // Login Screen
+            LoginScreen(
+                onLoginClick = {
+                    navController.navigate(Screen.Dashboard.route) {
+                        // Hapus Login dari tumpukan supaya Back tidak kembali ke Login
+                        popUpTo(Screen.Login.route) { inclusive = true }
+                    }
+                },
+                onRegisterClick = {
+                    navController.navigate(Screen.Register.route)
+                }
+            )
         }
 
         composable(Screen.Register.route) {
-            // Register Screen
+            // Sementara, diganti RegisterScreen nanti
+            Text("Halaman Register (sementara)")
         }
 
         composable(Screen.Dashboard.route) {
-            // Dashboard Screen
+            // Sementara, diganti DashboardScreen nanti
+            Text("Halaman Dashboard (sementara)")
         }
 
         composable(Screen.Barber.route) {
