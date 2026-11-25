@@ -12,7 +12,11 @@ data class LoginUiState(
     val password: String = "",
     val emailError: String? = null,
     val passwordError: String? = null
-)
+) {
+    // True kalau email dan password sudah terisi, dipakai untuk mengaktifkan tombol Masuk
+    val isFormFilled: Boolean
+        get() = email.isNotBlank() && password.isNotBlank()
+}
 
 class AuthViewModel : ViewModel() {
 
