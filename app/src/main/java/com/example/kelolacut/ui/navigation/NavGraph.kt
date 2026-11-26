@@ -6,6 +6,14 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.kelolacut.ui.screens.auth.login.LoginScreen
+import com.example.kelolacut.ui.screens.auth.register.RegisterScreen
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 
 @Composable
 fun KelolaCutNavGraph(
@@ -32,13 +40,31 @@ fun KelolaCutNavGraph(
         }
 
         composable(Screen.Register.route) {
-            // Sementara, diganti RegisterScreen nanti
-            Text("Halaman Register (sementara)")
+            RegisterScreen(
+                onRegisterSuccess = {
+                    // Setelah daftar, kembali ke halaman Login
+                    navController.popBackStack()
+                },
+                onLoginClick = {
+                    navController.popBackStack()
+                }
+            )
         }
 
         composable(Screen.Dashboard.route) {
             // Sementara, diganti DashboardScreen nanti
-            Text("Halaman Dashboard (sementara)")
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background)
+                    .statusBarsPadding(),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "Halaman Dashboard (sementara)",
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
         }
 
         composable(Screen.Barber.route) {
