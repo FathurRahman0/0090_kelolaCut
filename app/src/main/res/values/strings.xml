@@ -1,3 +1,506 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">kelolaCut</string>
+    <!-- App Info -->
+    <string name="app_name">KelolaCut</string>
+    <string name="app_subtitle">Manajemen Barbershop</string>
+
+    <!-- General / Common -->
+    <string name="back">Kembali</string>
+    <string name="save">Simpan</string>
+    <string name="save_changes">Simpan Perubahan</string>
+    <string name="cancel">Batal</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Hapus</string>
+    <string name="loading">Memuat…</string>
+    <string name="error_general">Terjadi kesalahan. Silakan coba lagi.</string>
+    <string name="search_hint">Cari…</string>
+    <string name="filter_all">Semua</string>
+    <string name="filter_active">Aktif</string>
+    <string name="filter_inactive">Tidak Aktif</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_retry">Coba lagi</string>
+    <string name="action_back">Kembali</string>
+    <string name="action_choose">Pilih</string>
+    <string name="action_pick_date">Pilih</string>
+    <string name="error_invalid_date">Format tanggal mulai bekerja tidak valid.</string>
+    <string name="currency_prefix">Rp</string>
+    <string name="filter_all_periods">Semua periode</string>
+    <string name="filter_all_categories">Semua kategori</string>
+    <string name="filter_period">Periode</string>
+    <string name="field_category">Kategori</string>
+    <string name="field_amount">Nominal</string>
+    <string name="field_date">Tanggal</string>
+    <string name="field_method">Metode pembayaran</string>
+    <string name="field_note">Catatan</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_edit">Ubah</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_delete_confirm">Ya, hapus</string>
+    <string name="cd_add">Tambah data</string>
+    <string name="cd_search">Cari</string>
+    <string name="err_field_required">Kolom ini wajib diisi</string>
+    <string name="err_amount_invalid">Nominal harus lebih dari 0</string>
+    <string name="list_separator">" · "</string>
+    <string name="action_record">Catat</string>
+
+    <!-- Shared Auth -->
+    <string name="auth_err_email_empty">Email tidak boleh kosong</string>
+    <string name="auth_err_email_format">Format email tidak valid</string>
+    <string name="auth_err_password_empty">Password tidak boleh kosong</string>
+    <string name="auth_err_password_min">Password minimal %1$d karakter</string>
+    <string name="auth_err_name_empty">Nama tidak boleh kosong</string>
+    <string name="auth_err_confirm_empty">Konfirmasi password tidak boleh kosong</string>
+    <string name="auth_err_confirm_mismatch">Konfirmasi password tidak sama</string>
+
+    <!-- Welcome Screen -->
+    <string name="welcome_title">Kelola Barbershop Lebih Mudah &amp; Terorganisir</string>
+    <string name="welcome_subtitle">Kelola Operasional &amp; Keuangan Barbershop Anda dengan Cepat, Akurat, dan Efisien</string>
+    <string name="welcome_btn_start">Mulai Sekarang</string>
+
+    <!-- Login Screen -->
+    <string name="login_title">Masuk ke Akun Owner</string>
+    <string name="login_subtitle">Silakan masuk menggunakan email dan kata sandi yang telah terdaftar</string>
+    <string name="login_label_email">Email</string>
+    <string name="login_hint_email">Masukkan email Anda</string>
+    <string name="login_label_password">Kata Sandi</string>
+    <string name="login_hint_password">Masukkan kata sandi Anda</string>
+    <string name="login_btn_submit">Masuk</string>
+    <string name="login_prompt_register">Belum punya akun?</string>
+    <string name="login_link_register">Daftar di sini</string>
+
+    <!-- Register Screen -->
+    <string name="register_title">Daftar Akun Owner</string>
+    <string name="register_subtitle">Buat akun owner baru untuk mulai mengelola barbershop Anda</string>
+    <string name="register_label_name">Nama Lengkap</string>
+    <string name="register_hint_name">Masukkan nama lengkap Anda</string>
+    <string name="register_label_confirm_password">Konfirmasi Kata Sandi</string>
+    <string name="register_hint_confirm_password">Masukkan ulang kata sandi Anda</string>
+    <string name="register_btn_submit">Daftar Akun</string>
+    <string name="register_prompt_login">Sudah punya akun?</string>
+    <string name="register_link_login">Masuk di sini</string>
+
+    <!-- Bottom Nav Tabs -->
+    <string name="tab_dashboard">Dashboard</string>
+    <string name="tab_barber">Karyawan</string>
+    <string name="tab_inventory">Inventaris</string>
+    <string name="tab_report">Laporan</string>
+
+    <!-- Plus Menu Sheet -->
+    <string name="cd_quick_add">Tambah cepat</string>
+    <string name="plus_title">Tambah Cepat</string>
+    <string name="plus_subtitle">Apa yang ingin Anda catat hari ini?</string>
+    <string name="plus_income_title">Tambah Pemasukan</string>
+    <string name="plus_income_desc">Catat pendapatan secara manual</string>
+    <string name="plus_expense_title">Tambah Pengeluaran</string>
+    <string name="plus_expense_desc">Catat biaya operasional</string>
+    <string name="plus_salary_title">Pembayaran Gaji</string>
+    <string name="plus_salary_desc">Konfirmasi pembayaran gaji karyawan</string>
+
+    <!-- Dashboard Screen -->
+    <string name="dashboard_title">Dashboard Utama</string>
+    <string name="dashboard_welcome_owner">Selamat Datang, Owner</string>
+    <string name="cd_logo">Logo KelolaCut</string>
+    <string name="cd_profile">Profil Owner</string>
+    <string name="cd_pick_period">Pilih periode</string>
+    <string name="dash_app_name">KelolaCut</string>
+    <string name="dash_greeting">Selamat datang,</string>
+    <string name="dash_owner_fallback">Owner</string>
+    <string name="dash_subtitle">Berikut ringkasan bisnis kamu.</string>
+    <string name="dash_period_label">Periode</string>
+    <string name="period_this_month">Bulan ini</string>
+    <string name="period_this_year">Tahun ini</string>
+    <string name="dash_income_summary">Ringkasan pemasukan</string>
+    <string name="dash_income_note">Pencatatan manual · %1$s</string>
+    <string name="dash_expense">Pengeluaran</string>
+    <string name="dash_profit">Keuntungan bersih</string>
+    <string name="dash_active_barbers">Karyawan aktif</string>
+    <string name="dash_total_items">Total barang</string>
+    <string name="dash_chart_tag">PERFORMA PENDAPATAN</string>
+    <string name="dash_view_report">Lihat laporan</string>
+    <string name="dash_chart_title">Pendapatan berdasarkan periode</string>
+    <string name="dash_chart_total_caption">Total pemasukan · %1$s</string>
+    <string name="dash_legend_income">Pemasukan</string>
+    <string name="dash_chart_empty">Grafik akan tampil setelah ada data pemasukan</string>
+    <string name="dash_salary_title">Pembayaran gaji</string>
+    <string name="dash_view_detail">Lihat</string>
+    <string name="dash_salary_paid">Sudah dibayar</string>
+    <string name="dash_salary_paid_count">%1$d karyawan</string>
+    <string name="dash_salary_unpaid">Belum dibayar (%1$s)</string>
+    <string name="dash_salary_unpaid_count">%1$d karyawan</string>
+    <string name="dash_stock_title">Stok rendah</string>
+    <string name="dash_stock_all_ok">Semua stok aman</string>
+    <string name="dash_stock_item">%1$s · sisa %2$d</string>
+
+    <!-- Barber Screens -->
+    <string name="error_generic">Terjadi kesalahan.</string>
+    <string name="err_phone_invalid">Nomor telepon tidak valid (hanya angka, 8 sampai 15 digit)</string>
+    <string name="barber_value_empty">-</string>
+    <string name="status_active">Aktif</string>
+    <string name="status_inactive">Tidak aktif</string>
+    <string name="barber_title">Daftar Karyawan</string>
+    <string name="barber_subtitle">Data karyawan, bukan akun pengguna</string>
+    <string name="barber_stat_total">Total</string>
+    <string name="barber_stat_active">Aktif</string>
+    <string name="barber_stat_inactive">Tidak Aktif</string>
+    <string name="barber_search_hint">Cari karyawan…</string>
+    <string name="filter_status_all">Semua</string>
+    <string name="filter_status_active">Aktif</string>
+    <string name="filter_status_inactive">Tidak Aktif</string>
+    <string name="barber_empty">Belum ada karyawan</string>
+    <string name="barber_empty_hint">Belum ada data karyawan yang ditambahkan.</string>
+    <string name="barber_not_found">Karyawan tidak ditemukan</string>
+    <string name="barber_not_found_hint">Coba gunakan kata kunci atau filter lainnya.</string>
+    <string name="barber_joined">Bergabung %1$s</string>
+    <string name="cd_barber_photo">Foto %1$s</string>
+    <string name="cd_add_barber">Tambah karyawan</string>
+    <string name="barber_detail_title">Detail Karyawan</string>
+    <string name="barber_label_joined">Bergabung</string>
+    <string name="barber_label_duration">Masa kerja</string>
+    <string name="barber_info_personal">Informasi Pribadi</string>
+    <string name="barber_label_phone">Nomor telepon</string>
+    <string name="barber_label_address">Alamat</string>
+    <string name="barber_info_work">Informasi Pekerjaan</string>
+    <string name="barber_label_status">Status karyawan</string>
+    <string name="barber_label_join_date">Tanggal bergabung</string>
+    <string name="barber_salary_info">Informasi Gaji</string>
+    <string name="barber_salary_current">Gaji saat ini</string>
+    <string name="barber_salary_per_month">Per bulan</string>
+    <string name="barber_salary_rule">Perubahan gaji berlaku mulai tanggal 1 bulan berikutnya.</string>
+    <string name="barber_salary_history_btn">Lihat Riwayat Gaji</string>
+    <string name="barber_edit_btn">Edit Data Karyawan</string>
+    <string name="barber_delete_btn">Hapus Karyawan</string>
+    <string name="barber_delete_title">Hapus karyawan?</string>
+    <string name="barber_delete_message">Karyawan %1$s akan dihapus. Jika sudah punya riwayat gaji atau pembayaran, karyawan hanya dinonaktifkan.</string>
+    <string name="barber_deleted">Karyawan berhasil dihapus.</string>
+    <string name="barber_deactivated">Karyawan dinonaktifkan karena memiliki riwayat.</string>
+    <string name="barber_add_title">Tambah Karyawan</string>
+    <string name="barber_edit_title">Edit Karyawan</string>
+    <string name="barber_form_info">Informasi Karyawan</string>
+    <string name="barber_field_name">Nama lengkap</string>
+    <string name="barber_field_phone">Nomor telepon</string>
+    <string name="barber_field_address">Alamat</string>
+    <string name="barber_field_join">Tanggal mulai bekerja</string>
+    <string name="barber_field_status">Status karyawan</string>
+    <string name="barber_save_new">Simpan Karyawan</string>
+    <string name="barber_save_changes">Simpan Perubahan</string>
+    <string name="barber_saved">Data karyawan berhasil disimpan.</string>
+    <string name="barber_initial_salary_note">Gaji awal %1$s per bulan. Gaji dapat diubah setelah karyawan disimpan.</string>
+    <string name="salaryhist_title">Riwayat Gaji</string>
+    <string name="salaryhist_current">Gaji Saat Ini</string>
+    <string name="salaryhist_list_title">Riwayat Perubahan Gaji</string>
+    <string name="salaryhist_empty">Belum ada perubahan gaji.</string>
+    <string name="salaryhist_item_title">Perubahan Gaji</string>
+    <string name="salaryhist_effective">Berlaku mulai %1$s</string>
+    <string name="salaryhist_previous">Gaji sebelumnya: %1$s</string>
+    <string name="salaryhist_new">Gaji baru: %1$s</string>
+    <string name="salaryhist_changed_on">Diubah pada %1$s</string>
+    <string name="salaryhist_change_btn">Ubah Gaji</string>
+    <string name="salaryhist_dialog_title">Ubah Gaji</string>
+    <string name="salaryhist_dialog_field">Gaji baru per bulan</string>
+    <string name="salaryhist_dialog_note">Perubahan gaji berlaku mulai %1$s.</string>
+    <string name="salaryhist_saved">Gaji berhasil diubah.</string>
+    <string name="action_apply">Terapkan</string>
+
+    <!-- Salary Screens -->
+    <string name="salary_title">Pembayaran Gaji</string>
+    <string name="salary_subtitle">Pencatatan dan konfirmasi pembayaran gaji</string>
+    <string name="salary_info_banner">Transfer dilakukan melalui bank di luar KelolaCut. Setelah pembayaran berhasil dilakukan, catat dan konfirmasikan di sini.</string>
+    <string name="salary_view_history">Lihat Riwayat Pembayaran</string>
+    <string name="salary_info_section">Informasi Karyawan</string>
+    <string name="salary_field_barber">Karyawan penerima</string>
+    <string name="salary_field_period">Periode gaji</string>
+    <string name="salary_field_date">Tanggal pembayaran</string>
+    <string name="salary_summary_title">Ringkasan Gaji</string>
+    <string name="salary_label_barber">Karyawan</string>
+    <string name="salary_label_period">Periode</string>
+    <string name="salary_effective">Gaji yang berlaku</string>
+    <string name="salary_note">Nominal gaji mengikuti riwayat perubahan gaji yang berlaku pada periode ini.</string>
+    <string name="status_paid">Sudah Dibayar</string>
+    <string name="status_unpaid">Belum Dibayar</string>
+    <string name="salary_paid_on">Dibayar pada %1$s</string>
+    <string name="salary_confirm_button">Konfirmasi Pembayaran</string>
+    <string name="salary_already_paid">Sudah dibayar</string>
+    <string name="salary_confirm_title">Konfirmasi pembayaran gaji</string>
+    <string name="salary_confirm_message">Catat pembayaran gaji %1$s untuk periode %2$s sebesar %3$s pada tanggal %4$s? Pembayaran yang sudah dicatat tidak dapat diubah atau dihapus.</string>
+    <string name="salary_confirm_yes">Ya, catat</string>
+    <string name="salary_period_summary">%1$d dari %2$d karyawan sudah dibayar</string>
+    <string name="salary_empty">Belum ada karyawan aktif pada periode ini</string>
+    <string name="salary_success">Pembayaran gaji berhasil dicatat.</string>
+    <string name="history_title">Riwayat Pembayaran</string>
+    <string name="history_search_hint">Cari nama karyawan…</string>
+    <string name="history_total">Total dibayar: %1$s</string>
+    <string name="history_empty">Belum ada pembayaran gaji</string>
+    <string name="history_item_period">Periode %1$s</string>
+    <string name="history_item_paid">Dibayar %1$s</string>
+
+    <!-- Income Screens -->
+    <string name="income_title">Pemasukan</string>
+    <string name="income_search_hint">Cari sumber pemasukan…</string>
+    <string name="income_total">Total pemasukan</string>
+    <string name="income_empty">Belum ada pemasukan</string>
+    <string name="income_add_title">Tambah Pemasukan</string>
+    <string name="income_edit_title">Ubah Pemasukan</string>
+    <string name="income_field_source">Sumber pemasukan</string>
+    <string name="income_field_method">Metode penerimaan</string>
+    <string name="income_delete_title">Hapus pemasukan?</string>
+    <string name="income_delete_message">Pemasukan dari %1$s sebesar %2$s akan dihapus dan total pemasukan dihitung ulang.</string>
+    <string name="income_saved">Pemasukan berhasil disimpan.</string>
+    <string name="income_deleted">Pemasukan berhasil dihapus.</string>
+
+    <!-- Expense Screens -->
+    <string name="expense_title">Pengeluaran</string>
+    <string name="expense_search_hint">Cari nama pengeluaran…</string>
+    <string name="expense_total">Total pengeluaran</string>
+    <string name="expense_empty">Belum ada pengeluaran</string>
+    <string name="expense_add_title">Tambah Pengeluaran</string>
+    <string name="expense_edit_title">Ubah Pengeluaran</string>
+    <string name="expense_field_name">Nama pengeluaran</string>
+    <string name="expense_delete_title">Hapus pengeluaran?</string>
+    <string name="expense_delete_message">Pengeluaran %1$s sebesar %2$s akan dihapus dan total pengeluaran dihitung ulang.</string>
+    <string name="expense_saved">Pengeluaran berhasil disimpan.</string>
+    <string name="expense_deleted">Pengeluaran berhasil dihapus.</string>
+    <string name="expense_tag_salary">Dari pembayaran gaji</string>
+    <string name="expense_tag_stock">Dari pembelian barang</string>
+    <string name="expense_locked_stock_note">Nama dan kategori tidak dapat diubah karena terhubung dengan pembelian stok.</string>
+
+    <!-- Inventory Screens -->
+    <string name="inv_title">Inventaris</string>
+    <string name="inv_search_hint">Cari nama atau kategori barang…</string>
+    <string name="inv_filter_all">Semua</string>
+    <string name="inv_filter_low">Stok rendah</string>
+    <string name="inv_total_items">Jenis barang</string>
+    <string name="inv_empty">Belum ada barang</string>
+    <string name="inv_item_stock">Stok: %1$d %2$s</string>
+    <string name="inv_item_min">Minimum %1$d</string>
+    <string name="inv_tag_low">Stok rendah</string>
+    <string name="inv_tag_inactive">Tidak aktif</string>
+    <string name="inv_add_title">Tambah Barang</string>
+    <string name="inv_edit_title">Ubah Barang</string>
+    <string name="inv_field_name">Nama barang</string>
+    <string name="inv_field_category">Kategori</string>
+    <string name="inv_field_unit">Satuan</string>
+    <string name="inv_field_price">Harga beli per satuan</string>
+    <string name="inv_field_min">Stok minimum</string>
+    <string name="inv_field_initial">Stok awal</string>
+    <string name="inv_saved">Barang berhasil disimpan.</string>
+    <string name="inv_detail_title">Detail Barang</string>
+    <string name="inv_stock_in">Stok Masuk</string>
+    <string name="inv_stock_out">Stok Keluar</string>
+    <string name="inv_history">Riwayat Stok</string>
+    <string name="inv_history_empty">Belum ada pergerakan stok</string>
+    <string name="inv_move_in">Stok masuk</string>
+    <string name="inv_move_out">Stok keluar</string>
+    <string name="inv_move_qty_in">+%1$d</string>
+    <string name="inv_move_qty_out">-%1$d</string>
+    <string name="inv_move_linked">Tercatat sebagai pengeluaran</string>
+    <string name="inv_delete_title">Hapus barang?</string>
+    <string name="inv_delete_message">Barang %1$s akan dihapus. Jika sudah punya riwayat stok, barang hanya dinonaktifkan.</string>
+    <string name="inv_deleted">Barang berhasil dihapus.</string>
+    <string name="inv_deactivated">Barang dinonaktifkan karena memiliki riwayat stok.</string>
+    <string name="inv_inactive_note">Barang tidak aktif, stok tidak dapat diubah.</string>
+    <string name="inv_info_min">Stok minimum</string>
+    <string name="inv_info_price">Harga beli</string>
+    <string name="stock_in_title">Catat Stok Masuk</string>
+    <string name="stock_out_title">Catat Stok Keluar</string>
+    <string name="stock_field_qty">Jumlah</string>
+    <string name="stock_field_note">Keterangan</string>
+    <string name="stock_from_purchase">Dari pembelian</string>
+    <string name="stock_field_unit_price">Harga beli per satuan</string>
+    <string name="stock_error_price">Harga beli wajib diisi untuk pembelian</string>
+    <string name="stock_saved">Pergerakan stok berhasil dicatat.</string>
+
+    <!-- Report Screens -->
+    <string name="report_title">Laporan</string>
+    <string name="report_summary">Ringkasan Keuangan</string>
+    <string name="report_total_income">Total pemasukan</string>
+    <string name="report_total_expense">Total pengeluaran</string>
+    <string name="report_profit">Keuntungan bersih</string>
+    <string name="report_income_section">Laporan Pemasukan</string>
+    <string name="report_expense_section">Laporan Pengeluaran</string>
+    <string name="report_salary_section">Laporan Pembayaran Gaji</string>
+    <string name="report_section_total">Total: %1$s</string>
+    <string name="report_empty_section">Tidak ada data pada periode ini</string>
+
+    <!-- Profile Screen -->
+    <string name="profile_title">Profil Owner</string>
+    <string name="profile_name">Nama</string>
+    <string name="profile_email">Email</string>
+    <string name="profile_logout">Keluar</string>
+    <string name="profile_btn_logout">Keluar Akun (Logout)</string>
+    <string name="profile_logout_title">Keluar dari aplikasi?</string>
+    <string name="profile_logout_message">Anda perlu login kembali untuk membuka data barbershop.</string>
+    <string name="profile_logout_confirm">Keluar</string>
+    <string name="photo_label">Foto karyawan</string>
+    <string name="photo_pick">Pilih foto</string>
+    <string name="photo_change">Ganti foto</string>
+    <string name="photo_remove">Hapus foto</string>
+    <string name="photo_save_failed">Foto gagal disimpan.</string>
+    <string name="cd_photo">Foto karyawan</string>
+
+    <!-- Error Messages -->
+    <string name="error_network">Tidak dapat terhubung ke server. Periksa koneksi internet Anda.</string>
+    <string name="error_empty_response">Respons dari server kosong.</string>
+    <string name="error_unknown">Terjadi kesalahan: %1$s</string>
+    <string name="error_unknown_reason">tidak diketahui</string>
+    <string name="error_401">Sesi Anda berakhir. Silakan login kembali.</string>
+    <string name="error_403">Aksi ini tidak diizinkan.</string>
+    <string name="error_404">Data tidak ditemukan.</string>
+    <string name="error_409">Data sudah ada.</string>
+    <string name="error_5xx">Terjadi kesalahan pada server. Silakan coba lagi.</string>
+    <string name="error_other_code">Permintaan gagal (kode %1$d).</string>
+    <string name="session_expired">Sesi berakhir, silakan login kembali.</string>
+
+    <!-- Brand & Auth Polish -->
+    <string name="brand_name_dot">KelolaCut.</string>
+    <string name="auth_footer_text">KelolaCut · Manajemen Barbershop</string>
+    <string name="cd_show_password">Tampilkan kata sandi</string>
+    <string name="cd_hide_password">Sembunyikan kata sandi</string>
+    <string name="welcome_tag">DIDESAIN UNTUK OWNER</string>
+    <string name="welcome_headline">Kelola Barbershop\nLebih Rapi &amp; Efisien</string>
+    <string name="welcome_desc">Kelola keuangan dan operasional barbershop dalam satu aplikasi.</string>
+    <string name="welcome_motto">Bisnis rapi. Owner tenang.</string>
+    <string name="register_headline">Mulai kelola,\nbisnis Anda.</string>
+    <string name="register_desc">Daftar sebagai Owner dan kelola barbershop Anda dengan lebih mudah.</string>
+    <string name="register_label_owner_name">Nama Owner</string>
+    <string name="register_hint_owner_name">Masukkan nama lengkap</string>
+    <string name="register_btn_daftar">Daftar</string>
+    <string name="register_link_masuk">Masuk</string>
+
+    <!-- Duration & Common Helpers -->
+    <string name="duration_years_months">%1$d tahun %2$d bulan</string>
+    <string name="duration_years">%1$d tahun</string>
+    <string name="duration_months">%1$d bulan</string>
+    <string name="duration_less_than_month">Kurang dari 1 bulan</string>
+    <string name="cd_clear_search">Hapus pencarian</string>
+    <string name="record_count_period">%1$d catatan · %2$s</string>
+    <string name="record_count_only">%1$d catatan</string>
+    <string name="percentage_format">%1$d%%</string>
+    <string name="category_other">Lainnya</string>
+
+    <!-- Dashboard Polish -->
+    <string name="dash_stock_safe_badge">Aman</string>
+    <string name="dash_stock_low_badge">Menipis</string>
+    <string name="dash_stock_remaining">Sisa %1$d %2$s</string>
+    <string name="dash_chart_peak">Puncak: %1$s</string>
+
+    <!-- Barber Polish -->
+    <string name="barber_card_salary">Gaji berlaku: %1$s</string>
+    <string name="barber_profile_tag">PROFIL KARYAWAN</string>
+    <string name="barber_label_effective_salary">Gaji berlaku</string>
+    <string name="barber_edit_profile_btn">Edit Profil Karyawan</string>
+    <string name="barber_form_photo_card">Foto Profil</string>
+    <string name="barber_hint_name">Contoh: Budi Santoso</string>
+    <string name="barber_hint_phone">Contoh: 081234567890</string>
+    <string name="barber_hint_address">Masukkan alamat tempat tinggal</string>
+    <string name="salaryhist_hint_amount">Contoh: 3500000</string>
+    <string name="salaryhist_arrow_change">%1$s → %2$s</string>
+
+    <!-- Inventory Polish -->
+    <string name="inv_subtitle">Kelola stok perlengkapan dan produk operasional</string>
+    <string name="inv_stat_low">Menipis</string>
+    <string name="inv_stat_out">Habis</string>
+    <string name="inv_tag_safe">Aman</string>
+    <string name="inv_tag_low_short">Menipis</string>
+    <string name="inv_tag_out">Habis</string>
+    <string name="inv_price_per_unit">%1$s / %2$s</string>
+    <string name="inv_min_stock_short">Min. %1$d %2$s</string>
+    <string name="inv_btn_edit_item">Edit barang</string>
+    <string name="inv_btn_stock_io">Stok masuk / keluar</string>
+    <string name="inv_card_info_title">Informasi Barang</string>
+    <string name="inv_card_price_stock_title">Harga &amp; Batas Stok</string>
+    <string name="inv_current_stock_label">Stok saat ini</string>
+    <string name="inv_hint_name">Contoh: Pomade Waterbased</string>
+    <string name="inv_hint_price">Contoh: 45000</string>
+    <string name="inv_hint_min">Contoh: 5</string>
+    <string name="inv_hint_initial">Contoh: 20</string>
+    <string name="stock_hint_qty">Masukkan jumlah</string>
+
+    <!-- Income & Expense Polish -->
+    <string name="finance_form_card_title">Rincian Transaksi</string>
+    <string name="income_breakdown_title">Proporsi Sumber Pemasukan</string>
+    <string name="income_history_title">Riwayat pemasukan</string>
+    <string name="income_hint_amount">Contoh: 150000</string>
+    <string name="income_hint_note">Tambahkan catatan (opsional)</string>
+    <string name="expense_shortcut_salary_title">Pembayaran Gaji</string>
+    <string name="expense_shortcut_salary_desc">Catat &amp; lihat riwayat gaji karyawan</string>
+    <string name="expense_breakdown_title">Proporsi Kategori Pengeluaran</string>
+    <string name="expense_history_title">Riwayat pengeluaran</string>
+    <string name="expense_hint_name">Contoh: Listrik bulanan, beli silet</string>
+    <string name="expense_hint_amount">Contoh: 250000</string>
+    <string name="expense_hint_note">Tambahkan catatan (opsional)</string>
+
+    <!-- Salary & History Polish -->
+    <string name="history_total_label">Total gaji dibayar</string>
+    <string name="history_list_title">Riwayat Pembayaran Gaji</string>
+
+    <!-- Report Polish -->
+    <string name="period_custom_range">Rentang tanggal khusus…</string>
+    <string name="period_custom_display">%1$s – %2$s</string>
+    <string name="report_custom_dialog_title">Pilih Rentang Tanggal</string>
+    <string name="report_custom_start">Tanggal mulai</string>
+    <string name="report_custom_end">Tanggal akhir</string>
+    <string name="report_custom_invalid_range">Tanggal mulai tidak boleh melebihi tanggal akhir</string>
+    <string name="report_margin_pill">Margin %1$d%%</string>
+    <string name="report_cashflow_title">Arus Keuangan</string>
+    <string name="report_cashflow_subtitle">Perbandingan pemasukan &amp; pengeluaran</string>
+    <string name="report_legend_income">Pemasukan</string>
+    <string name="report_legend_expense">Pengeluaran</string>
+    <string name="report_cashflow_empty">Belum ada data arus keuangan pada periode ini</string>
+    <string name="report_week_bucket">Mgg %1$d</string>
+
+    <!-- Profile Polish -->
+    <string name="profile_role_subtitle">Owner · KelolaCut Barbershop</string>
+    <string name="profile_footer_no_barber_login">Tidak ada akun atau akses login karyawan.</string>
+
+    <!-- Structured Choice Options (Payment Methods, Sources, Categories, Units, Stock Reasons) -->
+    <string name="option_other">Lainnya</string>
+
+    <string name="pay_method_cash">Tunai</string>
+    <string name="pay_method_qris">QRIS</string>
+    <string name="pay_method_transfer">Transfer</string>
+    <string name="pay_method_debit">Debit</string>
+
+    <string name="income_src_haircut">Potong Rambut</string>
+    <string name="income_src_grooming">Cukur &amp; Grooming</string>
+    <string name="income_src_treatment">Perawatan Rambut</string>
+    <string name="income_src_product">Penjualan Produk</string>
+    <string name="income_field_source_custom">Sumber pemasukan lainnya</string>
+    <string name="income_hint_source_custom">Ketik sumber pemasukan…</string>
+
+    <string name="expense_cat_operational">Operasional</string>
+    <string name="expense_cat_utilities">Listrik &amp; Air</string>
+    <string name="expense_cat_rent">Sewa Tempat</string>
+    <string name="expense_cat_supplies">Perlengkapan</string>
+    <string name="expense_cat_maintenance">Perawatan Alat</string>
+    <string name="expense_field_category_custom">Kategori pengeluaran lainnya</string>
+    <string name="expense_hint_category_custom">Ketik kategori pengeluaran…</string>
+    <string name="expense_sys_cat_salary">Gaji</string>
+    <string name="expense_sys_cat_salary_alt">Pembayaran Gaji</string>
+    <string name="expense_sys_cat_stock">Pembelian Stok</string>
+
+    <string name="inv_cat_hair_product">Produk Rambut</string>
+    <string name="inv_cat_shaving_tool">Alat Cukur</string>
+    <string name="inv_cat_supplies">Perlengkapan</string>
+    <string name="inv_cat_hygiene">Kebersihan</string>
+    <string name="inv_field_category_custom">Kategori barang lainnya</string>
+    <string name="inv_hint_category_custom">Ketik kategori barang…</string>
+
+    <string name="inv_unit_pcs">pcs</string>
+    <string name="inv_unit_bottle">botol</string>
+    <string name="inv_unit_pack">pack</string>
+    <string name="inv_unit_box">box</string>
+    <string name="inv_unit_unit">unit</string>
+    <string name="inv_unit_tube">tube</string>
+    <string name="inv_field_unit_custom">Satuan barang lainnya</string>
+    <string name="inv_hint_unit_custom">Ketik satuan barang (misal: liter, set)…</string>
+
+    <string name="stock_in_reason_restock">Restock Bulanan</string>
+    <string name="stock_in_reason_purchase">Pembelian Baru</string>
+    <string name="stock_in_reason_additional">Stok Tambahan</string>
+    <string name="stock_out_reason_operational">Pemakaian Operasional</string>
+    <string name="stock_out_reason_sold">Terjual ke Pelanggan</string>
+    <string name="stock_out_reason_damaged">Barang Rusak / Kedaluwarsa</string>
+    <string name="stock_reason_adjustment">Koreksi Stok</string>
+    <string name="stock_field_note_custom">Keterangan lainnya</string>
+    <string name="stock_hint_note_custom">Ketik alasan atau keterangan stok…</string>
 </resources>
