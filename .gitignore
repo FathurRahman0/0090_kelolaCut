@@ -13,3 +13,7 @@
 .externalNativeBuild
 .cxx
 local.properties
+.kotlin
+/.idea/deviceManager.xml
+/.idea/deploymentTargetSelector.xml
+/.idea/inspectionProfiles
