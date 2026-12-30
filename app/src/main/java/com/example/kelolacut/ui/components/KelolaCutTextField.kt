@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Visibility
@@ -13,22 +12,27 @@ import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import com.example.kelolacut.R
+import com.example.kelolacut.ui.theme.SoftRed
+import com.example.kelolacut.ui.theme.White
 
 @Composable
 fun KelolaCutTextField(
@@ -51,14 +55,20 @@ fun KelolaCutTextField(
             text = label,
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onBackground
+            color = White.copy(alpha = 0.85f)
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(4.dp))
 
-        OutlinedTextField(
+        // Kolom transparan dengan garis di bawah untuk latar gelap Auth
+        TextField(
             value = value,
             onValueChange = onValueChange,
-            placeholder = { Text(placeholder) },
+            placeholder = {
+                Text(
+                    text = placeholder,
+                    color = White.copy(alpha = 0.6f)
+                )
+            },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
             leadingIcon = if (leadingIcon != null) {
@@ -66,7 +76,7 @@ fun KelolaCutTextField(
                     Icon(
                         imageVector = leadingIcon,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.secondary,
+                        tint = AuthSand,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -80,11 +90,10 @@ fun KelolaCutTextField(
                             } else {
                                 Icons.Outlined.Visibility
                             },
-                            contentDescription = if (passwordVisible) {
-                                "Sembunyikan password"
-                            } else {
-                                "Tampilkan password"
-                            },
+                            contentDescription = stringResource(
+                                if (passwordVisible) R.string.cd_hide_password else R.string.cd_show_password
+                            ),
+                            tint = White.copy(alpha = 0.7f),
                             modifier = Modifier.size(20.dp)
                         )
                     }
@@ -103,13 +112,19 @@ fun KelolaCutTextField(
             supportingText = if (errorMessage != null) {
                 { Text(errorMessage) }
             } else null,
-            shape = RoundedCornerShape(14.dp),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = MaterialTheme.colorScheme.surface,
-                unfocusedContainerColor = MaterialTheme.colorScheme.surface,
-                errorContainerColor = MaterialTheme.colorScheme.surface,
-                focusedBorderColor = MaterialTheme.colorScheme.primary,
-                unfocusedBorderColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
+            colors = TextFieldDefaults.colors(
+                focusedTextColor = White,
+                unfocusedTextColor = White,
+                errorTextColor = White,
+                focusedContainerColor = Color.Transparent,
+                unfocusedContainerColor = Color.Transparent,
+                errorContainerColor = Color.Transparent,
+                cursorColor = AuthSand,
+                focusedIndicatorColor = AuthSand,
+                unfocusedIndicatorColor = White.copy(alpha = 0.35f),
+                errorIndicatorColor = SoftRed,
+                errorSupportingTextColor = SoftRed,
+                errorLeadingIconColor = SoftRed
             )
         )
     }
