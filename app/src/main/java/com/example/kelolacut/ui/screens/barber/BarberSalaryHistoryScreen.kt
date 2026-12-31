@@ -42,6 +42,7 @@ import com.example.kelolacut.ui.components.EmptyView
 import com.example.kelolacut.ui.components.ErrorView
 import com.example.kelolacut.ui.components.KelolaCutTopBar
 import com.example.kelolacut.ui.components.LoadingView
+import com.example.kelolacut.ui.components.RupiahVisualTransformation
 import com.example.kelolacut.ui.theme.BorderBeige
 import com.example.kelolacut.ui.theme.Dimens
 import com.example.kelolacut.ui.theme.ForestGreen
@@ -205,6 +206,7 @@ fun BarberSalaryHistoryScreen(
                         errorText = state.salaryErrorRes?.let { stringResource(it) },
                         keyboardType = KeyboardType.Number,
                         prefix = stringResource(R.string.currency_prefix),
+                        visualTransformation = remember { RupiahVisualTransformation() },
                         modifier = Modifier.fillMaxWidth()
                     )
                     Spacer(modifier = Modifier.height(Dimens.spaceMd))

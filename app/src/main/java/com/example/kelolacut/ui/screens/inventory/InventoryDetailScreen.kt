@@ -63,6 +63,7 @@ import com.example.kelolacut.ui.components.ErrorView
 import com.example.kelolacut.ui.components.KelolaCutTopBar
 import com.example.kelolacut.ui.components.LoadingView
 import com.example.kelolacut.ui.components.PaymentMethodSelector
+import com.example.kelolacut.ui.components.RupiahVisualTransformation
 import com.example.kelolacut.ui.components.StatusChip
 import com.example.kelolacut.ui.components.StatusTone
 import com.example.kelolacut.ui.theme.BorderBeige
@@ -564,6 +565,7 @@ private fun StockDialog(
                             errorText = form.hargaErrorRes?.let { stringResource(it) },
                             keyboardType = KeyboardType.Number,
                             prefix = stringResource(R.string.currency_prefix),
+                            visualTransformation = remember { RupiahVisualTransformation() },
                             modifier = Modifier.fillMaxWidth()
                         )
 

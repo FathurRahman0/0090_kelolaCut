@@ -23,7 +23,7 @@
     <string name="action_choose">Pilih</string>
     <string name="action_pick_date">Pilih</string>
     <string name="error_invalid_date">Format tanggal mulai bekerja tidak valid.</string>
-    <string name="currency_prefix">Rp</string>
+    <string name="currency_prefix">"Rp "</string>
     <string name="filter_all_periods">Semua periode</string>
     <string name="filter_all_categories">Semua kategori</string>
     <string name="filter_period">Periode</string>

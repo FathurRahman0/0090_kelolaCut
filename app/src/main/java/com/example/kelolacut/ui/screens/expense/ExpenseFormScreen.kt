@@ -20,6 +20,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -32,6 +33,7 @@ import com.example.kelolacut.ui.components.DropdownField
 import com.example.kelolacut.ui.components.DropdownWithCustomField
 import com.example.kelolacut.ui.components.KelolaCutTopBar
 import com.example.kelolacut.ui.components.PaymentMethodSelector
+import com.example.kelolacut.ui.components.RupiahVisualTransformation
 import com.example.kelolacut.ui.theme.BorderBeige
 import com.example.kelolacut.ui.theme.Dimens
 import com.example.kelolacut.ui.theme.ForestGreen
@@ -191,6 +193,7 @@ fun ExpenseFormScreen(
                     errorText = form.jumlahErrorRes?.let { stringResource(it) },
                     keyboardType = KeyboardType.Number,
                     prefix = stringResource(R.string.currency_prefix),
+                    visualTransformation = remember { RupiahVisualTransformation() },
                     modifier = Modifier.fillMaxWidth()
                 )
 
