@@ -4,14 +4,7 @@ package com.example.kelolacut.di
 import android.content.Context
 import com.example.kelolacut.data.local.preferences.TokenManager
 import com.example.kelolacut.data.remote.ApiConfig
-import com.example.kelolacut.data.remote.api.AuthApi
-import com.example.kelolacut.data.remote.api.BarberApi
-import com.example.kelolacut.data.remote.api.DashboardApi
-import com.example.kelolacut.data.remote.api.ExpenseApi
-import com.example.kelolacut.data.remote.api.IncomeApi
-import com.example.kelolacut.data.remote.api.InventoryApi
-import com.example.kelolacut.data.remote.api.ReportApi
-import com.example.kelolacut.data.remote.api.SalaryPaymentApi
+import com.example.kelolacut.data.remote.api.KelolaCutApiService
 import com.example.kelolacut.data.remote.interceptor.AuthInterceptor
 import com.example.kelolacut.data.remote.interceptor.TokenAuthenticator
 import com.example.kelolacut.data.repository.AuthRepository
@@ -56,51 +49,30 @@ class AppContainer(context: Context) {
         .build()
 
     // API
-    private val authApi: AuthApi =
-        retrofit.create(AuthApi::class.java)
-
-    private val barberApi: BarberApi =
-        retrofit.create(BarberApi::class.java)
-
-    private val inventoryApi: InventoryApi =
-        retrofit.create(InventoryApi::class.java)
-
-    private val incomeApi: IncomeApi =
-        retrofit.create(IncomeApi::class.java)
-
-    private val expenseApi: ExpenseApi =
-        retrofit.create(ExpenseApi::class.java)
-
-    private val salaryPaymentApi: SalaryPaymentApi =
-        retrofit.create(SalaryPaymentApi::class.java)
-
-    private val dashboardApi: DashboardApi =
-        retrofit.create(DashboardApi::class.java)
-
-    private val reportApi: ReportApi =
-        retrofit.create(ReportApi::class.java)
+    private val apiService: KelolaCutApiService =
+        retrofit.create(KelolaCutApiService::class.java)
 
     // Repository
-    val authRepository = AuthRepository(authApi, tokenManager)
+    val authRepository = AuthRepository(apiService, tokenManager)
 
     val barberRepository: BarberRepository =
-        BarberRepositoryImpl(barberApi)
+        BarberRepositoryImpl(apiService)
 
     val inventoryRepository =
-        InventoryRepository(inventoryApi)
+        InventoryRepository(apiService)
 
     val incomeRepository =
-        IncomeRepository(incomeApi)
+        IncomeRepository(apiService)
 
     val expenseRepository =
-        ExpenseRepository(expenseApi)
+        ExpenseRepository(apiService)
 
     val salaryPaymentRepository =
-        SalaryPaymentRepository(salaryPaymentApi)
+        SalaryPaymentRepository(apiService)
 
     val dashboardRepository =
-        DashboardRepository(dashboardApi)
+        DashboardRepository(apiService)
 
     val reportRepository =
-        ReportRepository(reportApi)
+        ReportRepository(apiService)
 }
