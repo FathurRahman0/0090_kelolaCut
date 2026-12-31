@@ -22,17 +22,17 @@ app/src/main/java/com/example/kelolacut/
 ├── data/
 │   ├── local/          # TokenManager (DataStore) & PhotoStorage (filesDir)
 │   ├── model/          # Mapper DTO <-> domain model
-│   ├── remote/         # ApiConfig, ApiValues, SafeApiCall, Retrofit API, DTO, Interceptor/Authenticator
+│   ├── remote/         # ApiConfig, ApiValues, SafeApiCall, KelolaCutApiService, ApiRequests/ApiResponses, Interceptor/Authenticator
 │   └── repository/     # Implementasi repository per modul
 ├── di/                 # AppContainer (dependency wiring)
 ├── domain/             # Model domain & kontrak repository
 ├── ui/
-│   ├── components/     # Komponen UI reusable (TopBar, BottomBar, PeriodSelector, ChoiceSelector, dll.)
+│   ├── components/     # NavigationComponents, FormComponents, CardComponents, CommonComponents
 │   ├── navigation/     # Screen, NavGraph, BarberNavGraph, FinanceNavGraph
 │   ├── screens/        # Seluruh layar Compose per fitur
 │   ├── theme/          # Color, Theme, Type, Dimens (palet WarmCream, ForestGreen, WalnutBrown)
 │   └── viewmodel/      # StateFlow ViewModel per fitur & AppViewModelProvider
-└── utils/              # AppText, BusinessRules, Formatters, PeriodHelper, Resource, TextHelper
+└── utils/              # AppUtils (AppText, Resource, BusinessRules, initialsOf), Formatters, PeriodHelper
 ```
 
 ---
@@ -79,12 +79,57 @@ Buka [ApiConfig.kt](app/src/main/java/com/example/kelolacut/data/remote/ApiConfi
 
 ---
 
-## Riwayat Progres Pengembangan
+## 📅 Riwayat Progres Pengembangan
 
-- **Minggu 9 (24–25 November 2026):** Inisialisasi proyek KelolaCut (Kotlin, Jetpack Compose, Material 3) dan penyusunan struktur paket arsitektur MVVM (`data`, `domain`, `di`, `ui`, `utils`).
-- **Minggu 10 (25 November 2026):** Definisi palet warna *Modern Natural Barbershop* (`Color.kt`), konfigurasi tipografi & tema (`Type.kt`, `Theme.kt`), struktur dasar *Navigation Compose* (`Screen.kt`, `NavGraph.kt`), serta implementasi `LoginScreen`, `KelolaCutTextField`, dan validasi `AuthViewModel`.
-- **Minggu 11 (26 November 2026):** Implementasi antarmuka `RegisterScreen`, validasi pendaftaran akun Owner pada `AuthViewModel`, serta integrasi navigasi Login–Register.
-- **Minggu 12 (4 Desember 2026):** Refactor komponen autentikasi reusable (`AuthLayout`, indikator *loading*), pembaruan tata letak `LoginScreen` & `RegisterScreen`, dan penambahan `WelcomeScreen` ke grafik navigasi.
-- **Minggu 13 (Desember 2026):** Integrasi REST API `/api/v1/` (`0090_API_KelolaCut`), manajemen token JWT (`TokenManager` DataStore, `AuthInterceptor`, `TokenAuthenticator`, `SafeApiCall`), serta implementasi modul *Dashboard*, *Karyawan*, penyimpanan foto lokal (`PhotoStorage`), dan *Riwayat Gaji Karyawan*.
-- **Minggu 14 (Desember 2026):** Implementasi penuh fitur operasional & keuangan sesuai SRS v1.1: modul *Inventaris & Pergerakan Stok* (FR-35), *Pemasukan*, *Pengeluaran* dengan proteksi FR-46, *Pembayaran Gaji & Riwayat Pembayaran* (FR-52), *Laporan Keuangan*, *Menu Tambah Cepat* (FR-59), dan *Profil Owner* (FR-20).
-- **Minggu 15 (30 Desember 2026):** Polesan akhir UI/UX *production-ready*: penyempurnaan *design system* natural bebas warna ungu Material 3, penambahan `PeriodSelector`, `KelolaCutFilterChip`, `CategoryBreakdownCard`, filter rentang tanggal khusus laporan (FR-60), grafik *Arus Keuangan*, indikator margin, konversi seluruh input pilihan form/dialog ke `DropdownField` (+ opsi `Lainnya`) dan chip 1-tap `PaymentMethodSelector` dengan kompatibilitas mode Edit, sentralisasi teks UI ke `strings.xml`, konfigurasi `minSdk = 26`, audit kebersihan repositori, serta pembaruan dokumentasi `README.md`.
+📅 **Minggu 9 (24 November 2026)**
+
+- **Inisialisasi Proyek**: Commit awal proyek KelolaCut menggunakan Kotlin, Jetpack Compose, dan Material 3.
+- **Struktur Paket MVVM**: Pembuatan struktur folder arsitektur MVVM yang memisahkan `data`, `domain`, `ui` (komponen, navigasi, layar, tema, dan viewmodel), `di`, serta `utils`.
+
+📅 **Minggu 10 (25 November 2026)**
+
+- **Palet Warna KelolaCut**: Pembuatan `Color.kt` dengan palet Modern Natural Barbershop (Deep Forest Green, Walnut Brown, Wood Beige, Warm Cream, dan putih).
+- **Tipografi dan Tema Aplikasi**: Konfigurasi `Type.kt` (tipografi Material 3) serta `Theme.kt` yang berisi `LightColorScheme`, `DarkColorScheme`, dan `KelolaCutTheme`.
+- **Struktur Navigasi Dasar**: Penambahan Navigation Compose, pendaftaran rute pada `Screen.kt` dan `NavGraph.kt`, serta integrasi di `MainActivity.kt`. Seluruh rute sudah terdaftar dengan halaman sementara.
+- **Tampilan Masuk dan AuthViewModel**: Pembuatan `LoginScreen.kt`, komponen kolom isian yang dapat dipakai ulang (`KelolaCutTextField.kt`), dan `AuthViewModel.kt` dengan validasi email serta password yang tidak boleh kosong.
+- **Penyempurnaan Desain Halaman Masuk**: Pembaruan tampilan dengan tombol Masuk yang nonaktif sampai formulir terisi, ikon bergaya garis, tautan menuju halaman Daftar, dan slogan di bagian bawah layar.
+- **Integrasi Halaman Masuk ke Navigasi**: Penghubungan `LoginScreen.kt` ke dalam `NavGraph.kt` sebagai rute masuk utama aplikasi.
+
+📅 **Minggu 11 (26 November 2026)**
+
+- **Tampilan Daftar dan Validasi Formulir**: Pembuatan `RegisterScreen.kt` lengkap dengan validasi input nama lengkap, email, password, serta konfirmasi password pada `AuthViewModel.kt`.
+- **Integrasi Halaman Daftar ke Navigasi**: Pendaftaran rute halaman Daftar pada `NavGraph.kt` serta penghubungan alur perpindahan layar dua arah antara `LoginScreen.kt` dan `RegisterScreen.kt`.
+
+📅 **Minggu 12 (4 Desember 2026)**
+
+- **Refactor Halaman Masuk dan Indikator Loading**: Pembaruan tata letak `LoginScreen.kt` menggunakan komponen autentikasi yang seragam serta penambahan indikator *loading* saat proses autentikasi berlangsung.
+- **Pembaruan Tata Letak Halaman Daftar**: Penyesuaian antarmuka `RegisterScreen.kt` agar selaras dengan identitas visual halaman Masuk beserta penanganan status *loading*.
+- **Penambahan Rute Welcome Screen**: Pendaftaran rute halaman pembuka (`WelcomeScreen`) ke dalam `Screen.kt` dan `NavGraph.kt` sebagai gerbang awal aplikasi menuju halaman Masuk atau Daftar.
+
+📅 **Minggu 13 (30 Desember 2026)**
+
+- **Konfigurasi Gradle, Manifest, dan Bootstrap Aplikasi**: Penetapan `minSdk = 26` pada `app/build.gradle.kts`, penambahan dependensi Retrofit, OkHttp, DataStore, Coil, dan Material Icons, konfigurasi izin jaringan serta `windowSoftInputMode="adjustResize"` pada `AndroidManifest.xml`, dan inisialisasi `KelolaCutApp.kt`.
+- **Sentralisasi String UI dan Pembersihan Resource XML**: Pembersihan warna ungu dan teal bawaan template pada `colors.xml` serta pemusatan seluruh teks antarmuka, label, tombol, *placeholder*, pesan validasi, opsi *dropdown*/chip, dan deskripsi aksesibilitas Bahasa Indonesia ke dalam `strings.xml`.
+- **Utilitas Format, Aturan Bisnis, dan Filter Periode**: Pembuatan `AppUtils.kt` (`AppText`, `Resource`, `BusinessRules`, `initialsOf`), `Formatters.kt` (format mata uang Rupiah bertitik, tanggal, dan masa kerja), serta `PeriodHelper.kt` yang mendukung filter bulanan, tahunan, dan rentang tanggal khusus (**FR-60**).
+- **Design System Natural dan Override Tema Material 3**: Pembaruan `Color.kt`, `Dimens.kt`, dan `Theme.kt` dengan palet *WarmCream*, *ForestGreen*, *WalnutBrown*, dan *BorderBeige* beserta *override* penuh token kontainer dan *outline* `LightColorScheme` agar dialog, *date picker*, *switch*, *dropdown*, dan *bottom sheet* bebas dari warna ungu default Material 3.
+- **Penyimpanan Sesi Lokal dan Foto Karyawan**: Implementasi `TokenManager.kt` berbasis Preferences DataStore untuk menyimpan JWT *access/refresh token* serta profil Owner, dan `PhotoStorage.kt` untuk menyimpan foto profil karyawan terkompresi di penyimpanan privat `filesDir`.
+- **Fondasi Networking REST API dan Interceptor JWT**: Implementasi `ApiConfig.kt` (`/api/v1/`), `ApiValues.kt`, envelope `ApiResponse`/`ErrorBody` pada `ApiResponses.kt`, `SafeApiCall.kt`, `AuthInterceptor.kt` (penyisipan *Bearer token*), serta `TokenAuthenticator.kt` (rotasi *refresh token* otomatis saat respons `401 Unauthorized`).
+- **Komponen Input, Pemilih Pilihan, dan Kartu Reusable**: Pembuatan `FormComponents.kt` (`AppTextField`, `KelolaCutTextField`, `SearchField`, `DateField`, `DropdownField`, `KelolaCutFilterChip`, `PaymentMethodSelector`, `DropdownWithCustomField` dengan dukungan opsi kustom `Lainnya` serta kompatibilitas data lama pada mode Edit, dan `PhotoPickerField`), `CardComponents.kt` (`SummaryTotalCard`, `CategoryBreakdownCard`, `RecordCard`, `PeriodLabels`, `PeriodSelector`), serta `CommonComponents.kt` (`StatusChip`, `StateViews`, `ConfirmDialog`, `BarberAvatar`).
+- **Navigasi Utama, App Bars, dan Menu Tambah Cepat**: Pembaruan definisi rute `Screen.kt`, pembuatan `NavigationComponents.kt` (`KelolaCutTopBar`, `KelolaCutBottomBar` dengan 5 slot navigasi utama, `PlusMenuSheet` dengan tepat 3 pintasan operasional sesuai **FR-59**, `MainScaffold`, dan `AuthLayout`), serta pembersihan 34 file placeholder `.gitkeep`.
+
+📅 **Minggu 14 (30 Desember 2026)**
+
+- **Layer Data Autentikasi Owner dan Polesan Layar Auth**: Implementasi DTO autentikasi pada `ApiRequests.kt` dan `ApiResponses.kt`, endpoint autentikasi pada `KelolaCutApiService.kt`, `AuthRepository.kt`, dan pembaruan `AuthViewModel.kt`, disertai perapihan `AuthLayout` (`NavigationComponents.kt`), `WelcomeScreen.kt`, `LoginScreen.kt`, dan `RegisterScreen.kt` dengan dukungan `.imePadding()` serta teks terlokalisasi penuh dari `strings.xml`.
+- **Modul Dashboard dan Grafik Performa Pendapatan**: Implementasi DTO dashboard pada `ApiResponses.kt`, endpoint dashboard pada `KelolaCutApiService.kt`, `DashboardRepository.kt`, `DashboardViewModel.kt`, dan `DashboardScreen.kt` yang menampilkan header identitas Owner, `PeriodSelector`, kartu hero *Ringkasan Pemasukan*, grid *Pengeluaran* dan *Keuntungan Bersih*, kartu *Karyawan Aktif* dan *Total Barang* yang dapat diklik ke halaman masing-masing (**FR-57**), status pembayaran gaji, peringatan stok rendah, serta grafik batang *Performa Pendapatan*.
+- **Modul Karyawan dan Riwayat Perubahan Gaji**: Implementasi layer domain dan data (`Barber.kt`, `BarberSalaryHistory.kt`, `BarberRepository.kt`, DTO karyawan pada `ApiRequests.kt` dan `ApiResponses.kt`, `BarberModels.kt`, endpoint karyawan pada `KelolaCutApiService.kt`, `BarberRepositoryImpl.kt`) beserta `BarberViewModel.kt`, `BarberScreen.kt` (kartu statistik 3 kolom dan daftar karyawan yang memuat foto, status, tanggal bergabung, serta **gaji berlaku** sesuai **FR-24**), `BarberDetailScreen.kt` (bebas duplikasi nominal gaji), `BarberFormScreen.kt`, `BarberSalaryHistoryScreen.kt` (aturan gaji efektif tanggal 1 bulan berikutnya), dan `BarberNavGraph.kt`.
+- **Layer Data Pengeluaran dan Modul Inventaris**: Implementasi DTO keuangan dan inventaris pada `ApiRequests.kt` serta `ApiResponses.kt`, `ExpenseRepository.kt`, dan `InventoryRepository.kt` dengan endpoint pengeluaran dan inventaris terpusat pada `KelolaCutApiService.kt` untuk mendukung pencatatan barang dan pengeluaran otomatis dari pembelian stok.
+- **Antarmuka Inventaris dan Pergerakan Stok Immutable**: Pembuatan `InventoryViewModel.kt`, `InventoryScreen.kt` (ringkasan 3 kolom `Jenis barang | Menipis | Habis` dan tombol aksi kompak), `InventoryDetailScreen.kt` dengan riwayat pergerakan stok *immutable* yang menandai pencatatan pengeluaran (**FR-35**) serta dialog *Stok Masuk/Keluar* berbasis pilihan alasan dan chip metode pembayaran, dan `InventoryFormScreen.kt` dengan *dropdown* kategori serta satuan barang (+ opsi `Lainnya`).
+
+📅 **Minggu 15 (30 Desember 2026)**
+
+- **Modul Manajemen Pemasukan**: Implementasi DTO pemasukan pada `ApiResponses.kt`, endpoint pemasukan pada `KelolaCutApiService.kt`, `IncomeRepository.kt`, `IncomeViewModel.kt`, `IncomeScreen.kt` (dilengkapi `PeriodSelector`, kartu hero total pemasukan, dan `CategoryBreakdownCard` berdasarkan sumber), serta `IncomeFormScreen.kt` menggunakan *dropdown* sumber pemasukan (+ `Lainnya`) dan chip metode pembayaran 1-tap.
+- **Modul Manajemen Pengeluaran dan Proteksi FR-46**: Implementasi `ExpenseViewModel.kt`, `ExpenseScreen.kt` (kartu pintasan pembayaran gaji, proporsi kategori, dan filter kategori kompak di samping judul riwayat), serta `ExpenseFormScreen.kt` dengan *dropdown* kategori selaras endpoint `/expenses/categories` dan penegakan penuh **FR-46** (pengeluaran gaji tidak dapat diubah/dihapus; pengeluaran pembelian stok tidak dapat dihapus dan hanya mengizinkan perubahan pada nominal, tanggal, metode pembayaran, serta catatan).
+- **Modul Pembayaran Gaji dan Riwayat Pembayaran**: Implementasi DTO pembayaran gaji pada `ApiRequests.kt` dan `ApiResponses.kt`, endpoint pembayaran gaji pada `KelolaCutApiService.kt`, `SalaryPaymentRepository.kt`, `SalaryViewModel.kt`, `SalaryScreen.kt` (banner aturan gaji, kartu ringkasan status pembayaran, dan dialog konfirmasi), serta `SalaryHistoryScreen.kt` yang bersifat *immutable* lengkap dengan pencarian nama karyawan dan filter periode (**FR-52**).
+- **Modul Laporan Keuangan dan Grafik Arus Keuangan**: Implementasi DTO laporan pada `ApiResponses.kt`, endpoint laporan pada `KelolaCutApiService.kt`, `ReportRepository.kt`, `ReportViewModel.kt`, dan `ReportScreen.kt` dengan dukungan filter rentang tanggal khusus `start`–`end` (**FR-60**), sepasang kartu hero *Total Pemasukan* dan *Total Pengeluaran*, kartu *Keuntungan Bersih* dengan indikator *Margin %* aman pembagian nol, grafik batang berkelompok *Arus Keuangan* (Pemasukan vs Pengeluaran), serta kartu rincian pemasukan, pengeluaran, dan pembayaran gaji.
+- **Modul Profil Owner (FR-20)**: Pembuatan `ProfileViewModel.kt` dan `ProfileScreen.kt` yang menampilkan kartu terpusat identitas Owner (avatar inisial, nama, label peran Owner, dan email), tombol *Keluar* dengan dialog konfirmasi logout, serta keterangan tanpa akun atau akses login karyawan sesuai **FR-20**.
+- **Dependency Injection, Navigasi Utama, dan Dokumentasi Akhir**: Perangkaian seluruh *service* dan *repository* pada `AppContainer.kt`, penyediaan *factory* pada `AppViewModelProvider.kt`, integrasi seluruh rute fitur dan penanganan sesi kedaluwarsa pada `FinanceNavGraph.kt` serta `NavGraph.kt`, pembaruan aturan `.gitignore`, dan penyempurnaan dokumentasi proyek pada `README.md`.
