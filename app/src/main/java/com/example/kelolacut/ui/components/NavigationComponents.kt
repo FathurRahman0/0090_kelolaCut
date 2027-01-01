@@ -285,10 +285,16 @@ fun MainScaffold(
                 KelolaCutBottomBar(
                     selected = tabFor(route),
                     onTabClick = { tab ->
-                        navController.navigate(routeFor(tab)) {
-                            popUpTo(Screen.Dashboard.route) { saveState = true }
-                            launchSingleTop = true
-                            restoreState = true
+                        val targetRoute = routeFor(tab)
+                        val currentRoute = navController.currentBackStackEntry?.destination?.route
+                        if (currentRoute != targetRoute) {
+                            val popped = navController.popBackStack(targetRoute, inclusive = false)
+                            if (!popped) {
+                                navController.navigate(targetRoute) {
+                                    popUpTo(Screen.Dashboard.route) { inclusive = false }
+                                    launchSingleTop = true
+                                }
+                            }
                         }
                     },
                     onPlusClick = { showPlusMenu = true }
