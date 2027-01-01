@@ -18,11 +18,16 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AccountBalanceWallet
+import androidx.compose.material.icons.outlined.Payments
+import androidx.compose.material.icons.outlined.Receipt
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -35,6 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -57,9 +63,11 @@ import com.example.kelolacut.ui.theme.ChartBrown
 import com.example.kelolacut.ui.theme.Dimens
 import com.example.kelolacut.ui.theme.ErrorRed
 import com.example.kelolacut.ui.theme.ForestGreen
+import com.example.kelolacut.ui.theme.IconBeige
 import com.example.kelolacut.ui.theme.LightBeige
 import com.example.kelolacut.ui.theme.TextPrimary
 import com.example.kelolacut.ui.theme.TextSecondary
+import com.example.kelolacut.ui.theme.WalnutBrown
 import com.example.kelolacut.ui.theme.WarmCream
 import com.example.kelolacut.ui.theme.White
 import com.example.kelolacut.ui.viewmodel.report.ReportUiState
@@ -107,7 +115,7 @@ fun ReportScreen(
             .background(WarmCream)
             .padding(horizontal = Dimens.screenPadding),
         verticalArrangement = Arrangement.spacedBy(Dimens.spaceMd),
-        contentPadding = PaddingValues(top = Dimens.spaceLg, bottom = Dimens.spaceXl)
+        contentPadding = PaddingValues(top = Dimens.spaceLg, bottom = Dimens.bottomBarHeight)
     ) {
         item {
             KelolaCutTopBar(
@@ -160,7 +168,11 @@ fun ReportScreen(
                         title = stringResource(R.string.report_income_section),
                         count = incomes.size,
                         total = data.pemasukan?.total ?: 0.0,
-                        isEmpty = incomes.isEmpty()
+                        isEmpty = incomes.isEmpty(),
+                        icon = Icons.Outlined.AccountBalanceWallet,
+                        headerBackground = ForestGreen.copy(alpha = 0.08f),
+                        iconContainerColor = ForestGreen.copy(alpha = 0.14f),
+                        accentColor = ForestGreen
                     ) {
                         incomes.forEachIndexed { index, income ->
                             if (index > 0) {
@@ -183,7 +195,11 @@ fun ReportScreen(
                         title = stringResource(R.string.report_expense_section),
                         count = expenses.size,
                         total = data.pengeluaran?.total ?: 0.0,
-                        isEmpty = expenses.isEmpty()
+                        isEmpty = expenses.isEmpty(),
+                        icon = Icons.Outlined.Receipt,
+                        headerBackground = ChartBrown.copy(alpha = 0.10f),
+                        iconContainerColor = ChartBrown.copy(alpha = 0.18f),
+                        accentColor = WalnutBrown
                     ) {
                         expenses.forEachIndexed { index, expense ->
                             if (index > 0) {
@@ -206,7 +222,11 @@ fun ReportScreen(
                         title = stringResource(R.string.report_salary_section),
                         count = payments.size,
                         total = data.gaji?.total ?: 0.0,
-                        isEmpty = payments.isEmpty()
+                        isEmpty = payments.isEmpty(),
+                        icon = Icons.Outlined.Payments,
+                        headerBackground = WarmCream,
+                        iconContainerColor = IconBeige,
+                        accentColor = ForestGreen
                     ) {
                         payments.forEachIndexed { index, payment ->
                             if (index > 0) {
@@ -350,10 +370,11 @@ private fun NetProfitCard(summary: ReportSummaryDto) {
                     fontWeight = FontWeight.Bold,
                     color = if (isProfitNegative) ErrorRed else ForestGreen,
                     maxLines = 1,
-                    softWrap = false
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
-            Spacer(modifier = Modifier.width(Dimens.spaceSm))
+            Spacer(modifier = Modifier.width(Dimens.spaceMd))
             StatusChip(
                 text = stringResource(R.string.report_margin_pill, marginPercent),
                 tone = when {
@@ -592,69 +613,107 @@ private fun ReportSectionCard(
     count: Int,
     total: Double,
     isEmpty: Boolean,
+    icon: ImageVector,
+    headerBackground: Color,
+    iconContainerColor: Color,
+    accentColor: Color,
     content: @Composable () -> Unit
 ) {
+    val cardShape = RoundedCornerShape(Dimens.radiusLg)
+
     Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(Dimens.radiusLg),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(cardShape),
+        shape = cardShape,
         colors = CardDefaults.cardColors(containerColor = White),
         border = BorderStroke(Dimens.borderWidth, BorderBeige),
         elevation = CardDefaults.cardElevation(defaultElevation = Dimens.cardElevation)
     ) {
-        Column(modifier = Modifier.padding(Dimens.spaceLg)) {
+        Column(modifier = Modifier.fillMaxWidth()) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(headerBackground)
+                    .padding(horizontal = Dimens.spaceLg, vertical = 14.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                Box(
+                    modifier = Modifier
+                        .size(36.dp)
+                        .background(iconContainerColor, RoundedCornerShape(10.dp)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = accentColor,
+                        modifier = Modifier.size(Dimens.iconSm)
+                    )
+                }
+                Spacer(modifier = Modifier.width(Dimens.spaceMd))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = title,
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = ForestGreen,
+                        color = accentColor,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = stringResource(R.string.record_count_only, count),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = TextSecondary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
-                    Text(
-                        text = stringResource(R.string.record_count_only, count),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TextSecondary
-                    )
                 }
-                Spacer(modifier = Modifier.width(Dimens.spaceSm))
+                Spacer(modifier = Modifier.width(Dimens.spaceMd))
                 Text(
                     text = CurrencyFormatter.rupiah(total),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = ForestGreen,
+                    color = accentColor,
+                    textAlign = TextAlign.End,
                     maxLines = 1,
                     softWrap = false
                 )
             }
 
             HorizontalDivider(
-                modifier = Modifier.padding(vertical = Dimens.spaceMd),
-                thickness = Dimens.borderWidth,
-                color = LightBeige
+                thickness = 1.dp,
+                color = BorderBeige
             )
 
-            if (isEmpty) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(WarmCream, RoundedCornerShape(Dimens.radiusMd))
-                        .padding(vertical = Dimens.spaceLg, horizontal = Dimens.spaceMd),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = stringResource(R.string.report_empty_section),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TextSecondary,
-                        textAlign = TextAlign.Center
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(White)
+                    .padding(
+                        horizontal = Dimens.spaceLg,
+                        vertical = if (isEmpty) Dimens.spaceLg else Dimens.spaceSm
                     )
+            ) {
+                if (isEmpty) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(WarmCream, RoundedCornerShape(Dimens.radiusMd))
+                            .padding(vertical = Dimens.spaceLg, horizontal = Dimens.spaceMd),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = stringResource(R.string.report_empty_section),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = TextSecondary,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                } else {
+                    content()
                 }
-            } else {
-                content()
             }
         }
     }
@@ -669,32 +728,36 @@ private fun ReportItemRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 10.dp),
+            .padding(vertical = Dimens.spaceMd),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
                 style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Medium,
                 color = TextPrimary,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodySmall,
-                color = TextSecondary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            if (subtitle.isNotBlank()) {
+                Spacer(modifier = Modifier.height(Dimens.spaceXs))
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TextSecondary,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
         Spacer(modifier = Modifier.width(Dimens.spaceMd))
         Text(
             text = amount,
             style = MaterialTheme.typography.bodyMedium,
-            fontWeight = FontWeight.Bold,
-            color = ForestGreen,
+            fontWeight = FontWeight.SemiBold,
+            color = TextPrimary,
+            textAlign = TextAlign.End,
             maxLines = 1,
             softWrap = false
         )
