@@ -110,10 +110,10 @@ interface KelolaCutApiService {
     suspend fun getInventoryItems(
         @Query("search") search: String? = null,
         @Query("status") status: String? = null,
-        @Query("stokRendah") stokRendah: String? = null
+        @Query("stok_rendah") stokRendah: String? = null
     ): Response<ApiResponse<List<ItemDto>>>
 
-    @GET("inventory/stok-rendah")
+    @GET("inventory/low-stock")
     suspend fun getLowStockItems(): Response<ApiResponse<List<ItemDto>>>
 
     @GET("inventory/{id}")
@@ -131,19 +131,19 @@ interface KelolaCutApiService {
     @DELETE("inventory/{id}")
     suspend fun deleteInventoryItem(@Path("id") id: Int): Response<ApiResponse<RemoveItemResult>>
 
-    @POST("inventory/{id}/stok-masuk")
+    @POST("inventory/{id}/stock-in")
     suspend fun recordStockIn(
         @Path("id") id: Int,
         @Body request: StockInRequest
     ): Response<ApiResponse<StockResult>>
 
-    @POST("inventory/{id}/stok-keluar")
+    @POST("inventory/{id}/stock-out")
     suspend fun recordStockOut(
         @Path("id") id: Int,
         @Body request: StockOutRequest
     ): Response<ApiResponse<StockResult>>
 
-    @GET("inventory/{id}/riwayat")
+    @GET("inventory/{id}/movements")
     suspend fun getInventoryMovements(@Path("id") id: Int): Response<ApiResponse<MovementsResponse>>
 
     // === INCOME ===

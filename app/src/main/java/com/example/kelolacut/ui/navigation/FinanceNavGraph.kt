@@ -367,7 +367,7 @@ private fun InventoryDetailRoute(navController: NavHostController, itemId: Int) 
     LaunchedEffect(itemId) { viewModel.loadDetail(itemId) }
 
     val successText = state.successMessageRes?.let { stringResource(it) }
-    ToastEffect(message = state.errorMessage, onShown = viewModel::clearMessages)
+    ToastEffect(message = if (state.detail != null) state.errorMessage else null, onShown = viewModel::clearMessages)
     ToastEffect(message = successText, onShown = viewModel::clearMessages)
 
     InventoryDetailScreen(

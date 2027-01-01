@@ -113,16 +113,30 @@ fun InventoryDetailScreen(
     val separator = stringResource(R.string.list_separator)
 
     if (item == null) {
-        when {
-            state.isLoading -> LoadingView()
-            errorMessage != null -> Box(
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(WarmCream)
+                .padding(horizontal = Dimens.screenPadding, vertical = Dimens.spaceLg)
+        ) {
+            KelolaCutTopBar(
+                title = stringResource(R.string.inv_detail_title),
+                onBackClick = onBackClick
+            )
+            Box(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .background(WarmCream)
-                    .padding(Dimens.screenPadding),
+                    .fillMaxWidth()
+                    .weight(1f),
                 contentAlignment = Alignment.Center
             ) {
-                ErrorView(message = errorMessage, onRetry = onRetry)
+                if (state.isLoading) {
+                    LoadingView()
+                } else {
+                    ErrorView(
+                        message = errorMessage ?: stringResource(R.string.error_general),
+                        onRetry = onRetry
+                    )
+                }
             }
         }
         return
